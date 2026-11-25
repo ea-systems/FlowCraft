@@ -1,5 +1,7 @@
 # FlowCraft
 
+Sem `--project-path`, o instalador usa o escopo global: `.agents/skills/flowcraft/` para o Codex e `%USERPROFILE%/.claude/skills/flowcraft/` mais `%USERPROFILE%/.claude/commands/flowcraft/` para o Claude Code. Para instalar somente no projeto, informe `--project-path <pasta>`; `--global` explicita o comportamento global.
+
 FlowCraft é o nome público do pacote `flowcraft`: um fluxo de negócio, arquitetura, prototipação, coordenação e execução assistida por IA.
 
 ## Instalação via npx
@@ -7,19 +9,19 @@ FlowCraft é o nome público do pacote `flowcraft`: um fluxo de negócio, arquit
 Do repositório GitHub:
 
 ```powershell
-npx github:ea-systems/FlowAPP install --target both --project-path .
+npx github:ea-systems/FlowCraft install --target both
 ```
 
 Após a publicação no npm:
 
 ```powershell
-npx @ea-systems/flowcraft install --target both --project-path .
+npx @ea-systems/flowcraft install --target both
 ```
 
 Para atualizar uma instalação existente:
 
 ```powershell
-npx @ea-systems/flowcraft update --target both --project-path .
+npx @ea-systems/flowcraft update --target both
 ```
 
 Use `--what-if` para simular a atualização sem alterar arquivos.
@@ -27,10 +29,10 @@ Use `--what-if` para simular a atualização sem alterar arquivos.
 Para remover os adaptadores instalados:
 
 ```powershell
-npx @ea-systems/flowcraft uninstall --target both --project-path . --yes
+npx @ea-systems/flowcraft uninstall --target both --yes
 ```
 
-Antes de remover, use `--what-if`. O comando remove somente `.agents/skills/flowcraft` e `.claude/plugins/flowcraft`.
+Antes de remover, use `--what-if`. No escopo global, o comando remove somente `.agents/skills/flowcraft`, `.claude/skills/flowcraft` e `.claude/commands/flowcraft`.
 
 O identificador interno `flowcraft` é preservado para compatibilidade com instalações existentes.
 

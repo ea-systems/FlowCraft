@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 
 const packageRoot = path.resolve(__dirname, '..');
@@ -11,7 +12,7 @@ function fail(message) {
 }
 
 function parseArgs(argv) {
-  const args = { command: argv[0] || 'help', target: 'both', projectPath: process.cwd(), force: false, whatIf: false, yes: false };
+  const args = { command: argv[0] || 'help', target: 'both', projectPath: null, force: false, whatIf: false, yes: false };
   let startIndex = 1;
   if (argv[0] === '--version' || argv[0] === '-v') {
     args.command = 'version';
@@ -24,6 +25,7 @@ function parseArgs(argv) {
     const value = argv[index];
     if (value === '--target') args.target = (argv[++index] || '').toLowerCase();
     else if (value === '--project-path') args.projectPath = argv[++index] || '';
+    else if (value === '--global') args.projectPath = null;
     else if (value === '--force') args.force = true;
     else if (value === '--what-if') args.whatIf = true;
     else if (value === '--yes') args.yes = true;
@@ -57,13 +59,56 @@ function updateAdapter(sourceName, destination, options) {
   copyAdapter(sourceName, destination, { ...options, force: true });
 }
 
+function globalPath(...segments) {
+  return path.join(os.homedir(), ...segments);
+}
+
+function patchGlobalCommands(directory, skillRoot) {
+  const replacement = skillRoot.replace(/\\/g, '/');
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const entryPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) patchGlobalCommands(entryPath, skillRoot);
+    else if (entry.isFile() && entry.name.endsWith('.md')) {
+      const content = fs.readFileSync(entryPath, 'utf8');
+      fs.writeFileSync(entryPath, content.replaceAll('${CLAUDE_PLUGIN_ROOT}', replacement).replaceAll('\\${CLAUDE_PLUGIN_ROOT}', replacement));
+    }
+  }
+}
+
+function installGlobalClaude(options) {
+  const skillRoot = globalPath('.claude', 'skills', 'flowcraft');
+  const commandRoot = globalPath('.claude', 'commands', 'flowcraft');
+  copyAdapter('claude/skills/flowcraft', skillRoot, options);
+  copyAdapter('claude/commands', commandRoot, options);
+  if (!options.whatIf) patchGlobalCommands(commandRoot, skillRoot);
+}
+
+function updateGlobalClaude(options) {
+  const skillRoot = globalPath('.claude', 'skills', 'flowcraft');
+  const commandRoot = globalPath('.claude', 'commands', 'flowcraft');
+  updateAdapter('claude/skills/flowcraft', skillRoot, options);
+  updateAdapter('claude/commands', commandRoot, options);
+  if (!options.whatIf) patchGlobalCommands(commandRoot, skillRoot);
+}
+
+function validateTarget(target) {
+  if (!['codex', 'claude', 'both'].includes(target)) {
+    throw new Error('--target deve ser codex, claude ou both');
+  }
+}
+
 function install(options) {
+  validateTarget(options.target);
+  if (!options.projectPath) {
+    if (options.target === 'codex' || options.target === 'both') {
+      copyAdapter('codex/skills/flowcraft', globalPath('.agents', 'skills', 'flowcraft'), options);
+    }
+    if (options.target === 'claude' || options.target === 'both') installGlobalClaude(options);
+    return;
+  }
   const projectRoot = path.resolve(options.projectPath);
   if (!fs.existsSync(projectRoot) || !fs.statSync(projectRoot).isDirectory()) {
     throw new Error(`projeto de destino não encontrado: ${projectRoot}`);
-  }
-  if (!['codex', 'claude', 'both'].includes(options.target)) {
-    throw new Error('--target deve ser codex, claude ou both');
   }
   if (options.target === 'codex' || options.target === 'both') {
     copyAdapter('codex/skills/flowcraft', path.join(projectRoot, '.agents', 'skills', 'flowcraft'), options);
@@ -74,12 +119,17 @@ function install(options) {
 }
 
 function update(options) {
+  validateTarget(options.target);
+  if (!options.projectPath) {
+    if (options.target === 'codex' || options.target === 'both') {
+      updateAdapter('codex/skills/flowcraft', globalPath('.agents', 'skills', 'flowcraft'), options);
+    }
+    if (options.target === 'claude' || options.target === 'both') updateGlobalClaude(options);
+    return;
+  }
   const projectRoot = path.resolve(options.projectPath);
   if (!fs.existsSync(projectRoot) || !fs.statSync(projectRoot).isDirectory()) {
     throw new Error(`projeto de destino não encontrado: ${projectRoot}`);
-  }
-  if (!['codex', 'claude', 'both'].includes(options.target)) {
-    throw new Error('--target deve ser codex, claude ou both');
   }
   if (options.target === 'codex' || options.target === 'both') {
     updateAdapter('codex/skills/flowcraft', path.join(projectRoot, '.agents', 'skills', 'flowcraft'), options);
@@ -106,12 +156,20 @@ function uninstallAdapter(destination, options) {
 }
 
 function uninstall(options) {
+  validateTarget(options.target);
+  if (!options.projectPath) {
+    if (options.target === 'codex' || options.target === 'both') {
+      uninstallAdapter(globalPath('.agents', 'skills', 'flowcraft'), options);
+    }
+    if (options.target === 'claude' || options.target === 'both') {
+      uninstallAdapter(globalPath('.claude', 'skills', 'flowcraft'), options);
+      uninstallAdapter(globalPath('.claude', 'commands', 'flowcraft'), options);
+    }
+    return;
+  }
   const projectRoot = path.resolve(options.projectPath);
   if (!fs.existsSync(projectRoot) || !fs.statSync(projectRoot).isDirectory()) {
     throw new Error(`projeto de destino não encontrado: ${projectRoot}`);
-  }
-  if (!['codex', 'claude', 'both'].includes(options.target)) {
-    throw new Error('--target deve ser codex, claude ou both');
   }
   if (options.target === 'codex' || options.target === 'both') {
     uninstallAdapter(path.join(projectRoot, '.agents', 'skills', 'flowcraft'), options);
@@ -131,7 +189,8 @@ Uso:
 
 Opções:
   --target codex|claude|both  Adaptador a instalar (padrão: both)
-  --project-path <pasta>     Projeto de destino (padrão: pasta atual)
+  --project-path <pasta>     Instala no projeto informado (padrão: global)
+  --global                   Instala globalmente (padrão)
   --force                    Atualiza uma instalação existente
   --yes                      Confirma remoção no comando uninstall
   --what-if                  Simula sem alterar arquivos
