@@ -1,0 +1,6 @@
+{
+  "name": "framework-projeto",
+  "version": "0.2.0",
+  "description": "Framework v5.4 para projetar, ajustar, prototipar, coordenar e executar projetos de software.",
+  "skills": "./skills/"
+}
