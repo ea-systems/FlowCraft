@@ -1,0 +1,6 @@
+{
+  "name": "flowcraft",
+  "version": "0.3.1",
+  "description": "FlowCraft v5.4 para especificar negócio, projetar, ajustar, prototipar, coordenar e executar projetos de software.",
+  "skills": "./skills/"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@ea-systems/flowcraft",
+  "version": "0.3.1",
+  "description": "FlowCraft: fluxo de negócio, arquitetura, prototipação, coordenação e execução assistida por IA.",
+  "type": "commonjs",
+  "bin": {
+    "flowcraft": "./bin/flowcraft.js"
+  },
+  "files": [
+    "bin/",
+    ".claude-plugin/",
+    "claude/",
+    "codex/",
+    "core/",
+    "docs/",
+    "scripts/",
+    "LEIA-ME_MANUAL_DE_USO.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --check bin/flowcraft.js"
+  },
+  "license": "UNLICENSED"
+}
