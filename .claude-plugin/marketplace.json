@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "framework-projeto",
+      "name": "flowcraft",
       "source": "./claude",
       "description": "FlowCraft v5.4 para especificar negócio, projetar, prototipar, coordenar e executar lotes de software.",
       "version": "0.2.0"

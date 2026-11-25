@@ -1,5 +1,5 @@
 ---
-name: framework-projeto
+name: flowcraft
 description: Use quando o usuário pedir o framework de projeto v5.4 para projetar, ajustar, prototipar, coordenar ou executar um projeto de software.
 ---
 
@@ -8,7 +8,7 @@ description: Use quando o usuário pedir o framework de projeto v5.4 para projet
 Identifique o papel pelo objetivo do pedido. Use [o roteamento](references/roteamento.md) para localizar a referência do papel e a primeira fonte de contexto do projeto. Carregue apenas a referência do papel escolhido e os trechos do projeto necessários ao trabalho. Consulte o [manual operacional](references/manual-operacional.md) se o usuário pedir uma visão do método ou se precisar esclarecer uma transição entre papéis. A seção de instalação do manual descreve a distribuição dos prompts avulsos.
 
 - **Projetar** inicia pelo estudo de um projeto novo e segue os portões do Projetista Novo.
-- **Negociar** inicia a especificação de negócio com o PO e gera `NEGOCIO-vN` para aprovação antes da camada técnica.
+- **Produto** inicia a especificação de negócio com o PO e gera `NEGOCIO-vN` para aprovação antes da camada técnica.
 - **Ajustar** audita o projeto existente e especifica o que muda, com os portões do Projetista Ajuste.
 - **Prototipar** transforma a especificação aprovada em protótipos visuais verificáveis, documenta estados e prepara o aceite visual antes dos lotes frontend.
 - **Coordenar** gerencia a fila de lotes liberados e os subagentes quando disponíveis e autorizados. Selecione o nível de modelo pela complexidade e pelo risco, conforme a matriz do Coordenador. Controle tokens e contexto com leituras pontuais, pacotes mínimos por lote e o checkpoint de contexto. Quando faltar suporte para delegar ou trocar o modelo, siga o procedimento do Coordenador para essa limitação e registre o que a sessão permitiu.

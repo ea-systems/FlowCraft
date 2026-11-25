@@ -1,10 +1,10 @@
 # Roteamento no Codex
 
-Para selecionar um modo explicitamente, invoque a skill `framework-projeto` no Codex e acrescente ao pedido a frase sugerida. Os caminhos de documentação na última coluna se referem ao projeto em que a skill foi acionada.
+Para selecionar um modo explicitamente, invoque a skill `flowcraft` no Codex e acrescente ao pedido a frase sugerida. Os caminhos de documentação na última coluna se referem ao projeto em que a skill foi acionada.
 
 | Intenção | Pedido explícito sugerido | Referência do papel | Primeira fonte de contexto |
 | --- | --- | --- | --- |
-| `negociar` | `especificar o negócio deste projeto` | [PO](product-owner.md) | Briefing, objetivo, restrições e evidências de negócio fornecidas pelo usuário. |
+| `produto` | `especificar o produto deste projeto` | [PO](product-owner.md) | Briefing, objetivo, restrições e evidências de negócio fornecidas pelo usuário. |
 | `projetar` | `projetar um projeto novo com este briefing` | [Projetista Novo](projetista-novo.md) | Briefing ou ideia do usuário e documentação inicial fornecida. |
 | `ajustar` | `ajustar o projeto existente para esta demanda` | [Projetista Ajuste](projetista-ajuste.md) | `AGENTS.md` ou `CLAUDE.md`, se presentes, e depois `docs/execucao/estado-atual.md`, se existir. Confronte a documentação com o código e o schema atuais. |
 | `prototipar` | `prototipar as telas aprovadas deste escopo` | [Designer UI/UX e Prototipador](designer-ui-ux-prototipador.md) | `FIDELIDADE.md`, `docs/inventario-de-telas.md` e as seções pertinentes da especificação e do plano de entrega. |

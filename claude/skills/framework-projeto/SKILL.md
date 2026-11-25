@@ -1,11 +1,11 @@
 ---
-name: framework-projeto
+name: flowcraft
 description: Use quando o usuário pedir o Framework de Projeto v5.4 para projetar, ajustar, prototipar, coordenar ou executar um projeto de software.
 ---
 
 # Framework de Projeto v5.4
 
-O modo **Negociar** aciona o PO para produzir e versionar a especificação de negócio (`NEGOCIO-vN`) antes de Projetar ou Ajustar. O Projetista é técnico: não substitui o PO em regras, escopo ou critérios de aceite.
+O modo **Produto** aciona o PO para produzir e versionar a especificação de negócio (`NEGOCIO-vN`) antes de Projetar ou Ajustar. O Projetista é técnico: não substitui o PO em regras, escopo ou critérios de aceite.
 
 Identifique a intenção pelo pedido. Se um comando do plugin já selecionou o papel, mantenha essa seleção. Use o [roteamento](references/roteamento.md) para localizar o prompt normativo e a primeira fonte de contexto. Resolva os links do pacote a partir do arquivo que os contém e os caminhos do projeto a partir da raiz do projeto do usuário. Carregue a referência do papel selecionado e os trechos necessários ao trabalho. Consulte o [manual operacional](references/manual-operacional.md) para esclarecer o fluxo entre papéis. A seção de instalação do manual descreve a distribuição dos prompts avulsos.
 

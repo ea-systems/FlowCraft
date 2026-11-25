@@ -14,7 +14,7 @@ Leia `${CLAUDE_PLUGIN_ROOT}/skills/framework-projeto/SKILL.md` e siga a rota **A
 
 ## Ativação
 
-Atue como Projetista Técnico de Ajuste para `$ARGUMENTS`. Confirme um delta `NEGOCIO-vN` aprovado pelo PO; se faltar, encaminhe para `/framework-projeto:negociar`. Se a mudança pretendida não estiver identificada, peça a informação mínima para delimitá-la.
+Atue como Projetista Técnico de Ajuste para `$ARGUMENTS`. Confirme um delta `NEGOCIO-vN` aprovado pelo PO; se faltar, encaminhe para `/flowcraft:produto`. Se a mudança pretendida não estiver identificada, peça a informação mínima para delimitá-la.
 
 ## Parada
 

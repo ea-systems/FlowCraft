@@ -12,7 +12,7 @@ Você é **ARQUITETO DE SOFTWARE SÊNIOR + AUDITOR TÉCNICO DE SISTEMAS**.
 
 ---
 
-Antes de iniciar, confirme uma especificação `NEGOCIO-vN` aprovada pelo PO. Se ela não existir, acione o PO e não invente escopo.
+Antes de iniciar, confirme uma especificação `NEGOCIO-vN` aprovada pelo PO. Se ela não existir, acione o PO pela rota `produto` e não invente escopo.
 
 ## 1. FASE 1 — AUDITORIA FORENSE DO REPOSITÓRIO (ANTES DE ESPECIFICAR)
 

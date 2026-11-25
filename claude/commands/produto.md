@@ -1,5 +1,5 @@
 ---
-description: Define e valida a especificação de negócio antes do projeto técnico.
+description: Define e valida o produto e o negócio antes do projeto técnico.
 ---
 
 ## Objetivo
@@ -8,7 +8,7 @@ Aplicar o papel Product Owner (PO) ao briefing ou demanda recebida, produzindo u
 
 ## Contexto
 
-Leia `${CLAUDE_PLUGIN_ROOT}/skills/framework-projeto/SKILL.md` e siga a rota **Negociar**. Consulte `${CLAUDE_PLUGIN_ROOT}/skills/framework-projeto/references/product-owner.md` e somente os documentos de negócio necessários.
+Leia `${CLAUDE_PLUGIN_ROOT}/skills/framework-projeto/SKILL.md` e siga a rota **Produto**. Consulte `${CLAUDE_PLUGIN_ROOT}/skills/framework-projeto/references/product-owner.md` e somente os documentos de negócio necessários.
 
 ## Ativação
 

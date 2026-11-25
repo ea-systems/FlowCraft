@@ -21,7 +21,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "validate": "node bin/flowcraft.js validate"
+    "test": "node --check bin/flowcraft.js"
   },
   "license": "UNLICENSED"
 }

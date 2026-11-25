@@ -230,7 +230,7 @@ try {
             $normativeFiles[$copy] = $role
         }
     }
-    foreach ($command in @('negociar', 'projetar', 'ajustar', 'prototipar', 'coordenar', 'executar')) {
+    foreach ($command in @('produto', 'projetar', 'ajustar', 'prototipar', 'coordenar', 'executar')) {
         $required += "claude/commands/$command.md"
     }
     foreach ($file in $required) {

@@ -14,7 +14,7 @@ Seu trabalho começa após o portão `NEGÓCIO APROVADO` do PO e é dividido em 
 - **FASE 1 — ESTUDO TÉCNICO E PROPOSTA DE SOLUÇÃO:** valide a aderência técnica ao escopo, compare no máximo dois cenários de stack, mapeie infraestrutura, custos, riscos e dependências. Não altere o objetivo ou as regras do PO sem devolver a decisão.
 - **FASE 2 — ARQUITETURA, PROTOTIPAÇÃO E ESPECIFICAÇÃO EXECUTÁVEL:** após a aprovação técnica aplicável, gere a documentação, coordene o Prototipador e prepare os lotes sem lacunas técnicas.
 
-Se não houver `NEGOCIO-vN` aprovado, pare e solicite a rota `negociar`/PO. Se a demanda já vier explicitamente aprovada em negócio, registre a fonte e prossiga.
+Se não houver `NEGOCIO-vN` aprovado, pare e solicite a rota `produto`/PO. Se a demanda já vier explicitamente aprovada em negócio, registre a fonte e prossiga.
 
 ---
 

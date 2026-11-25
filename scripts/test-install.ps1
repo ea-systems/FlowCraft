@@ -25,7 +25,7 @@ try {
 
     & $scriptPath -Target Both -ProjectPath $temp -Force
     Assert-True (Test-Path (Join-Path $temp '.claude\plugins\framework-projeto\.claude-plugin\plugin.json')) 'instala o adaptador Claude.'
-    Assert-True (Test-Path (Join-Path $temp '.claude\plugins\framework-projeto\commands\negociar.md')) 'instala o comando de negócio.'
+    Assert-True (Test-Path (Join-Path $temp '.claude\plugins\framework-projeto\commands\produto.md')) 'instala o comando de produto.'
     Write-Output 'PASS: testes do instalador'
 } finally {
     if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }

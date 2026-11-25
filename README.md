@@ -18,7 +18,7 @@ npx @ea-systems/flowcraft install --target both --project-path .
 
 O identificador interno `framework-projeto` é preservado para compatibilidade com instalações existentes.
 
-O pacote `framework-projeto` (`0.2.0`) leva o Framework de Projeto v5.4 ao Codex e ao Claude Code. Use-o para estudar e especificar um projeto novo, planejar ajustes em um projeto existente, coordenar uma fila liberada ou implementar um lote aprovado.
+O pacote `@ea-systems/flowcraft` (`0.3.0`) leva o FlowCraft v5.4 ao Codex e ao Claude Code. Use-o para especificar produto, projetar, prototipar, coordenar e executar software assistido por IA.
 
 ## Estrutura
 
@@ -40,13 +40,13 @@ Na raiz do pacote, execute o instalador apontando para o projeto de destino. Ele
 
 Use `-Target Codex` ou `-Target Claude` para instalar apenas um adaptador. Para conferir as ações sem alterar arquivos, acrescente `-WhatIf`; para atualizar uma instalação existente, acrescente `-Force`.
 
-O adaptador Codex é instalado em `.agents/skills/framework-projeto/`. O adaptador Claude Code é instalado em `.claude/plugins/framework-projeto/`, e o instalador mostra o comando `claude --plugin-dir` correspondente.
+O adaptador Codex é instalado em `.agents/skills/framework-projeto/`. O adaptador Claude Code é instalado em `.claude/plugins/framework-projeto/`, e o instalador mostra o comando `claude --plugin-dir` correspondente. Os diretórios internos permanecem assim para compatibilidade.
 
 ### Codex
 
 Copie a pasta inteira `framework-projeto-plugin/codex/skills/framework-projeto/`, incluindo `references/`, para `.agents/skills/` na raiz do projeto em que vai trabalhar. O caminho final deve ser `.agents/skills/framework-projeto/SKILL.md`. Para disponibilizar a skill em todos os seus projetos, use `~/.agents/skills/` como destino.
 
-Abra o Codex no projeto de destino e selecione `$framework-projeto` ao escrever o pedido. Se a skill não aparecer, confira o caminho e reinicie o Codex. [Documentação de skills do Codex](https://learn.chatgpt.com/docs/build-skills)
+Abra o Codex no projeto de destino e selecione `$flowcraft` ao escrever o pedido. Se a skill não aparecer, confira o caminho e reinicie o Codex. [Documentação de skills do Codex](https://learn.chatgpt.com/docs/build-skills)
 
 ### Claude Code
 
@@ -56,20 +56,20 @@ No terminal, a partir da raiz do projeto em que vai trabalhar, carregue o adapta
 claude --plugin-dir "F:\Projetos\Prompt\framework-projeto-plugin\claude"
 ```
 
-Na sessão, digite `/framework-projeto:` para localizar os comandos. Repita `--plugin-dir` ao iniciar outra sessão que precise do plugin. [Documentação de plugins do Claude Code](https://code.claude.com/docs/en/plugins/install)
+Na sessão, digite `/flowcraft:` para localizar os comandos. Repita `--plugin-dir` ao iniciar outra sessão que precise do plugin. [Documentação de plugins do Claude Code](https://code.claude.com/docs/en/plugins/install)
 
 ## Acionar os cinco modos
 
 | Modo | Quando usar | Pedido no Codex | Comando no Claude Code |
 | --- | --- | --- | --- |
-| `negociar` | Definir e aprovar negócio antes da camada técnica. | `$framework-projeto especificar o negócio deste projeto` | `/framework-projeto:negociar Briefing do produto` |
-| `projetar` | Estudar um projeto novo e, após aprovação, detalhar a especificação e o protótipo. | `$framework-projeto projetar um projeto novo para gerenciar reservas de salas` | `/framework-projeto:projetar Sistema de reservas de salas` |
-| `ajustar` | Auditar o projeto existente e especificar a mudança com critérios de não regressão. | `$framework-projeto ajustar o projeto existente para permitir cancelamento de reservas` | `/framework-projeto:ajustar Permitir cancelamento de reservas` |
-| `prototipar` | Transformar a especificação em protótipos visuais e preparar o aceite. | `$framework-projeto prototipar as telas aprovadas` | `/framework-projeto:prototipar` |
-| `coordenar` | Conferir dependências, gerenciar a fila liberada e consolidar as validações. | `$framework-projeto coordenar a fila de lotes liberados` | `/framework-projeto:coordenar` |
-| `executar` | Implementar e validar o lote liberado de acordo com seu contrato. | `$framework-projeto executar o lote LOTE-03` | `/framework-projeto:executar LOTE-03` |
+| `produto` | Definir e aprovar negócio antes da camada técnica. | `$flowcraft especificar o produto deste projeto` | `/flowcraft:produto Briefing do produto` |
+| `projetar` | Estudar um projeto novo e, após aprovação, detalhar a especificação e o protótipo. | `$flowcraft projetar um projeto novo para gerenciar reservas de salas` | `/flowcraft:projetar Sistema de reservas de salas` |
+| `ajustar` | Auditar o projeto existente e especificar a mudança com critérios de não regressão. | `$flowcraft ajustar o projeto existente para permitir cancelamento de reservas` | `/flowcraft:ajustar Permitir cancelamento de reservas` |
+| `prototipar` | Transformar a especificação em protótipos visuais e preparar o aceite. | `$flowcraft prototipar as telas aprovadas` | `/flowcraft:prototipar` |
+| `coordenar` | Conferir dependências, gerenciar a fila liberada e consolidar as validações. | `$flowcraft coordenar a fila de lotes liberados` | `/flowcraft:coordenar` |
+| `executar` | Implementar e validar o lote liberado de acordo com seu contrato. | `$flowcraft executar o lote LOTE-03` | `/flowcraft:executar LOTE-03` |
 
-Para coordenar um único lote, use `$framework-projeto coordenar somente o LOTE-03` ou `/framework-projeto:coordenar LOTE-03`. Ao indicar um ID `LOTE-XX`, você limita a execução a esse lote, também em coordenação. O agente encerra ao concluir o lote ou registrá-lo como parcial ou bloqueado. Para iniciar outro lote, dê uma nova instrução explícita. Ao autorizar a fila, o Coordenador pode selecionar o próximo lote `LIVRE` e delegar um lote por vez.
+Para coordenar um único lote, use `$flowcraft coordenar somente o LOTE-03` ou `/flowcraft:coordenar LOTE-03`. Ao indicar um ID `LOTE-XX`, você limita a execução a esse lote, também em coordenação. O agente encerra ao concluir o lote ou registrá-lo como parcial ou bloqueado. Para iniciar outro lote, dê uma nova instrução explícita. Ao autorizar a fila, o Coordenador pode selecionar o próximo lote `LIVRE` e delegar um lote por vez.
 
 ## Portões de aprovação
 

@@ -14,7 +14,7 @@ Leia `${CLAUDE_PLUGIN_ROOT}/skills/framework-projeto/SKILL.md` e siga a rota **P
 
 ## Ativação
 
-Atue como Projetista Técnico Novo para `$ARGUMENTS`. Confirme uma especificação `NEGOCIO-vN` aprovada pelo PO; se faltar, encaminhe para `/framework-projeto:negociar`. Se faltarem dados técnicos essenciais, peça a informação mínima.
+Atue como Projetista Técnico Novo para `$ARGUMENTS`. Confirme uma especificação `NEGOCIO-vN` aprovada pelo PO; se faltar, encaminhe para `/flowcraft:produto`. Se faltarem dados técnicos essenciais, peça a informação mínima.
 
 ## Parada
 
